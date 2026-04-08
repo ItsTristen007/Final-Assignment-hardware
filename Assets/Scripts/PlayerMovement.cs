@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -78,19 +79,19 @@ public class PlayerMovement : MonoBehaviour
             ? new Vector3(1f, 0.7f, 1f)
             : Vector3.one;
 
-        if ((Input.GetKeyDown(KeyCode.A) || left || controllerMove < -0.5f) && !hasMovedLeft)
+        if ((Input.GetKeyDown(KeyCode.A) || left || Gamepad.current.dpad.left.wasPressedThisFrame) && !hasMovedLeft)
         {
             hasMovedLeft = true;
             ShowActionText("Moving Left");
         }
 
-        if ((Input.GetKeyDown(KeyCode.S) || down) && !hasCrouched)
+        if ((Input.GetKeyDown(KeyCode.S) || down || Gamepad.current.dpad.down.wasPressedThisFrame) && !hasCrouched)
         {
             hasCrouched = true;
             ShowActionText("Crouching");
         }
 
-        if ((Input.GetKeyDown(KeyCode.D) || right || controllerMove > 0.5f) && !hasMovedRight)
+        if ((Input.GetKeyDown(KeyCode.D) || right || Gamepad.current.dpad.right.wasPressedThisFrame) && !hasMovedRight)
         {
             hasMovedRight = true;
             ShowActionText("Moving Right");
@@ -104,8 +105,11 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
             up = true;
 
-        if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.JoystickButton0))
+        if (Input.GetButtonDown("Jump") || Gamepad.current.dpad.up.wasPressedThisFrame)
+        {
             up = true;
+        }
+          
 
         if (up && isGrounded)
         {
@@ -129,37 +133,37 @@ public class PlayerMovement : MonoBehaviour
         bool mk = arduino != null && arduino.digitalRead(8);
         bool hk = arduino != null && arduino.digitalRead(9);
 
-        if ((Input.GetKeyDown(KeyCode.J) || lp || Input.GetButtonDown("Fire1") || Input.GetKeyDown(KeyCode.JoystickButton2)) && !hasLightPunch)
+        if ((Input.GetKeyDown(KeyCode.J) || lp || Input.GetButtonDown("Fire1") || Gamepad.current.buttonWest.wasPressedThisFrame) && !hasLightPunch)
         {
             hasLightPunch = true;
             ShowActionText("Light Punch");
         }
 
-        if ((Input.GetKeyDown(KeyCode.K) || mp || Input.GetButtonDown("Fire2") || Input.GetKeyDown(KeyCode.JoystickButton3)) && !hasMediumPunch)
+        if ((Input.GetKeyDown(KeyCode.K) || mp || Input.GetButtonDown("Fire2") || Gamepad.current.buttonNorth.wasPressedThisFrame && !hasMediumPunch))
         {
             hasMediumPunch = true;
             ShowActionText("Medium Punch");
         }
 
-        if ((Input.GetKeyDown(KeyCode.L) || hp || Input.GetButtonDown("Fire3") || Input.GetKeyDown(KeyCode.JoystickButton5)) && !hasHeavyPunch)
+        if ((Input.GetKeyDown(KeyCode.L) || hp || Input.GetButtonDown("Fire3") || Gamepad.current.rightShoulder.wasPressedThisFrame) && !hasHeavyPunch)
         {
             hasHeavyPunch = true;
             ShowActionText("Heavy Punch");
         }
 
-        if ((Input.GetKeyDown(KeyCode.B) || lk || Input.GetKeyDown(KeyCode.JoystickButton1)) && !hasLightKick)
+        if ((Input.GetKeyDown(KeyCode.B) || lk || Gamepad.current.buttonSouth.wasPressedThisFrame) && !hasLightKick)
         {
             hasLightKick = true;
             ShowActionText("Light Kick");
         }
 
-        if ((Input.GetKeyDown(KeyCode.N) || mk || Input.GetKeyDown(KeyCode.JoystickButton4)) && !hasMediumKick)
+        if ((Input.GetKeyDown(KeyCode.N) || mk || Gamepad.current.buttonEast.wasPressedThisFrame) && !hasMediumKick)
         {
             hasMediumKick = true;
             ShowActionText("Medium Kick");
         }
 
-        if ((Input.GetKeyDown(KeyCode.M) || hk || Input.GetKeyDown(KeyCode.JoystickButton6)) && !hasHeavyKick)
+        if ((Input.GetKeyDown(KeyCode.M) || hk || Gamepad.current.rightTrigger.wasPressedThisFrame) && !hasHeavyKick)
         {
             hasHeavyKick = true;
             ShowActionText("Heavy Kick");
